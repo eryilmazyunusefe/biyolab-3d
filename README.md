@@ -2,7 +2,7 @@
 
 Lise biyoloji ödevi, bilim fuarı ve yarışma projeleri için **Three.js r147**, **Blender 5.3** ve **NanoBanana 2×2 UV Skin** haritaları ile geliştirilmiş çevrimdışı çalışabilen interaktif 3D biyoloji laboratuvarı.
 
-> **Canlı Demo (GitHub Pages):** Yayınlandığında `https://eryilmazyunusefe.github.io/biyolab-3d/` adresinde açılacaktır.
+> **Canlı Demo (GitHub Pages):** [eryilmazyunusefe.github.io/biyolab-3d](https://eryilmazyunusefe.github.io/biyolab-3d/)
 
 ![BiyoLab 3D — Tohum Çimlenmesi Deney Düzeneği](./renders/01_tohum_cimlenmesi.png)
 
