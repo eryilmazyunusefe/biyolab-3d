@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080e18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BiyoLab 3D — İnteraktif Biyoloji Deney ve Modelleme Stüdyosu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%2304121f'%3EB3%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">B3</div>
+      <div>
+        <div class="brand-title">BiyoLab 3D</div>
+        <div class="brand-sub">Deneysel, Gözlemsel &amp; Modelleme</div>
+      </div>
+    </div>
+
+    <nav class="exp-tabs" id="exp-tabs" aria-label="Deneyler"></nav>
+
+    <div class="top-actions">
+      <button id="open-assistant-btn" class="action-btn assistant-pill" type="button">
+        <canvas id="top-yunus-avatar" width="48" height="48" class="mini-mc-avatar"></canvas>
+        <span class="lbl-desktop">Yunus Hoca</span>
+        <span class="lbl-mobile">Yunus</span>
+      </button>
+      <button id="open-gallery-btn" class="action-btn" type="button">
+        <span class="lbl-desktop">🎨 Render Galerisi</span>
+        <span class="lbl-mobile">🎨</span>
+        <span class="pill-count" id="gallery-count">5</span>
+      </button>
+      <button id="open-notebook-btn" class="action-btn" type="button">
+        <span class="lbl-desktop">📋 Gözlem Defteri</span>
+        <span class="lbl-mobile">📋</span>
+        <span class="pill-count" id="notebook-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="viewport-wrap">
+      <canvas id="lab-canvas"></canvas>
+      <div id="label-layer" class="label-layer"></div>
+
+      <div class="vp-hud-top">
+        <div class="cam-toolbar" id="cam-toolbar">
+          <button type="button" class="hud-btn active" data-cam="overview">Genel Bakış</button>
+          <button type="button" class="hud-btn" data-cam="closeup">Yakın Çekim</button>
+          <button type="button" class="hud-btn" data-cam="top">Üstten</button>
+          <button type="button" class="hud-btn active" id="toggle-labels-btn">Etiketler</button>
+          <button type="button" class="hud-btn active" id="toggle-uv-btn" title="Blender + NanoBanana UV Skin Haritalama">🧊 Blender UV</button>
+          <button type="button" class="hud-btn" id="open-skin-modal-btn" title="NanoBanana UV Skin Stüdyosu ve Canlı Düzenleyici">🗺️ UV Skin</button>
+          <button type="button" class="hud-btn" id="toggle-autorotate-btn" title="360° otomatik döndür">🔄 360°</button>
+          <button type="button" class="hud-btn" id="cycle-light-btn" title="Stüdyo ışığını değiştir">💡 Stüdyo</button>
+          <button type="button" class="hud-btn active" id="toggle-board-btn" title="Sahne içi 3D NanoBanana render panosu">🖼️ 3D Pano</button>
+          <button type="button" class="hud-btn mobile-only" id="mobile-expand-btn" title="3D sahneyi büyüt/küçült">⤢ Genişlet</button>
+          <button type="button" class="hud-btn" id="reset-cam-btn">Sıfırla</button>
+        </div>
+
+        <button type="button" class="render-capture-btn" id="capture-render-btn">
+          <span class="lbl-desktop">📸 3D Render Al (PNG)</span>
+          <span class="lbl-mobile">📸 Render</span>
+        </button>
+      </div>
+
+      <div class="vp-hint">
+        <span class="hint-desktop">Sürükle: Döndür &bull; Tekerlek: Yakınlaş &bull; Sağ Tık: Kaydır &bull; 3D Nesnelere Tıkla: İncele</span>
+        <span class="hint-mobile">1 Parmak: Döndür &bull; 2 Parmak: Yakınlaş &bull; Dokun: İncele</span>
+        <span class="vp-engine-badge" id="vp-engine-badge">v19</span>
+      </div>
+
+      <div class="eyepiece-card" id="eyepiece-card">
+        <div class="eyepiece-title">Oküler Görünümü (10×)</div>
+        <canvas id="eyepiece-canvas" width="210" height="210"></canvas>
+        <div class="eyepiece-meta" id="eyepiece-meta">Soğan Zarı • 100× • Net</div>
+      </div>
+
+      <div class="shutter-flash" id="shutter-flash"></div>
+    </section>
+
+    <aside class="sidebar" id="sidebar"></aside>
+  </main>
+
+  <!-- Render Galerisi Modalı -->
+  <div class="modal-backdrop" id="gallery-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>🎨 3D Stüdyo Render Galerisi ve Anlık WebGL Çekimleri</h2>
+        <button type="button" class="action-btn" data-close="gallery-modal">Kapat ✕</button>
+      </div>
+      <div class="modal-body" id="gallery-body"></div>
+    </div>
+  </div>
+
+  <!-- Render Lightbox Modalı -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="lightbox-title">Render Önizleme</h2>
+        <button type="button" class="action-btn" data-close="lightbox-modal">Kapat ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="3D Render" />
+        </div>
+        <p id="lightbox-desc" class="exp-desc"></p>
+        <div class="btn-row">
+          <a id="lightbox-download" class="action-btn primary" download="biyolab-render.png" href="#">⬇ PNG İndir</a>
+          <button id="lightbox-open-scene" class="action-btn" type="button">🧪 3D Sahnesini Aç</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gözlem Defteri Modalı -->
+  <div class="modal-backdrop" id="notebook-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>📋 Gözlem ve Ölçüm Defteri</h2>
+        <button type="button" class="action-btn" data-close="notebook-modal">Kapat ✕</button>
+      </div>
+      <div class="modal-body" id="notebook-body"></div>
+    </div>
+  </div>
+
+  <!-- Blender + NanoBanana UV Skin Stüdyosu Modalı -->
+  <div class="modal-backdrop" id="skin-modal" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2>🗺️ Blender 5.3 + NanoBanana UV Skin Stüdyosu</h2>
+        <button type="button" class="action-btn" data-close="skin-modal">Kapat ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="skin-controls-bar">
+          <div class="chip-grid" id="uv-tint-chips">
+            <button type="button" class="chip-btn active" data-uvtint="natural">Doğal Lab</button>
+            <button type="button" class="chip-btn" data-uvtint="warm">Sıcak Stüdyo</button>
+            <button type="button" class="chip-btn" data-uvtint="cool">Soğuk Bilim</button>
+          </div>
+          <label class="safety-item" style="margin:0;align-items:center;">
+            <input type="checkbox" id="chk-uv-grid" />
+            <span>Blender UV Bölge Kılavuzunu Göster</span>
+          </label>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="section-title">Canlı Three.js UV Harita Düzenleyici</div>
+          <div class="uv-slider-grid">
+            <div class="control-row">
+              <div class="control-head"><span>UV Ölçek (Repeat)</span><span id="val-uv-scale">1.0×</span></div>
+              <input type="range" id="inp-uv-scale" min="0.5" max="2.5" step="0.1" value="1.0" />
+            </div>
+            <div class="control-row">
+              <div class="control-head"><span>UV Kaydırma X</span><span id="val-uv-ox">0.00</span></div>
+              <input type="range" id="inp-uv-ox" min="-0.5" max="0.5" step="0.02" value="0" />
+            </div>
+            <div class="control-row">
+              <div class="control-head"><span>UV Kaydırma Y</span><span id="val-uv-oy">0.00</span></div>
+              <input type="range" id="inp-uv-oy" min="-0.5" max="0.5" step="0.02" value="0" />
+            </div>
+            <div class="control-row">
+              <div class="control-head"><span>Yüzey Pürüzlülüğü</span><span id="val-uv-rough">1.0×</span></div>
+              <input type="range" id="inp-uv-rough" min="0.2" max="1.6" step="0.05" value="1.0" />
+            </div>
+          </div>
+          <div class="btn-row" style="align-items:center;">
+            <button type="button" class="btn-sm" id="btn-uv-reset">↺ UV Ayarlarını Sıfırla</button>
+            <label class="btn-sm accent" style="text-align:center;cursor:pointer;">
+              📤 Kendi Botanik UV PNG Yükle
+              <input type="file" id="inp-uv-upload" accept="image/png,image/jpeg,image/webp" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="skin-grid-3">
+          <div class="skin-card">
+            <h3>Yunus Hoca Karakter UV Skin</h3>
+            <p>Sol-üst portre yüz, lab önlüğü, pantolon ve saç UV bölgeleri (Blender .glb).</p>
+            <canvas id="uv-canvas-yunus" width="320" height="320" class="uv-canvas"></canvas>
+            <a class="action-btn primary" download="uv_skin_yunus_hoca.png" href="./textures/uv_skin_yunus_hoca.png">⬇ Skin İndir</a>
+          </div>
+          <div class="skin-card">
+            <h3>Botanik &amp; Organik UV Atlası</h3>
+            <p>Fasulye tohumu, kereviz/yaprak, nemli toprak ve nutrient agar UV bölgeleri.</p>
+            <canvas id="uv-canvas-botanical" width="320" height="320" class="uv-canvas"></canvas>
+            <a class="action-btn" download="uv_atlas_botanical.png" href="./textures/uv_atlas_botanical.png">⬇ Atlas İndir</a>
+          </div>
+          <div class="skin-card">
+            <h3>Lab Ekipmanı UV Atlası</h3>
+            <p>Ceviz ahşap, alüminyum, optik pirinç ve turunçgil kabuğu UV bölgeleri.</p>
+            <canvas id="uv-canvas-equipment" width="320" height="320" class="uv-canvas"></canvas>
+            <a class="action-btn" download="uv_atlas_lab_equipment.png" href="./textures/uv_atlas_lab_equipment.png">⬇ Atlas İndir</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="section-title">Blender 5.3 Model Kütüphanesi (5 .glb + .blend)</div>
+          <p class="exp-desc" style="margin:0 0 8px 0;">Canlı 3D sahnede <strong>Yunus Hoca</strong> ve <strong>Bileşik Mikroskop</strong> .glb modelleri çalışır; diğer 3 deney modeli de Blender 5.3 projesinden dışa aktarıldı ve aşağıdan indirilebilir.</p>
+          <div class="btn-row">
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" download="blender_yunus_hoca.glb" href="./models/blender_yunus_hoca.glb">⬇ Yunus Hoca (.glb)</a>
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" download="blender_microscope.glb" href="./models/blender_microscope.glb">⬇ Mikroskop (.glb)</a>
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" download="blender_germination_dish.glb" href="./models/blender_germination_dish.glb">⬇ Petri Kabı (.glb)</a>
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" download="blender_xylem_celery.glb" href="./models/blender_xylem_celery.glb">⬇ Kereviz &amp; Su Taşınımı (.glb)</a>
+            <a class="btn-sm" style="text-align:center;text-decoration:none;" download="blender_food_rack.glb" href="./models/blender_food_rack.glb">⬇ Besin Tüp Standı (.glb)</a>
+            <a class="btn-sm accent" style="text-align:center;text-decoration:none;" download="biyolab_3d_master.blend" href="./blender/biyolab_3d_master.blend">⬇ Master Proje (.blend)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yunus Hoca Yapay Zeka Asistanı Çekmecesi -->
+  <aside class="assistant-drawer" id="assistant-drawer" aria-label="Yunus Hoca Yapay Zeka Asistanı">
+    <div class="yh-head">
+      <div class="yh-profile">
+        <canvas id="yh-avatar" width="88" height="88" class="yh-avatar"></canvas>
+        <div>
+          <div class="yh-name">Yunus Hoca</div>
+          <div class="yh-role">Yapay Zeka Biyoloji Rehberi</div>
+        </div>
+      </div>
+      <button type="button" class="hud-btn" id="yh-close-btn">Kapat ✕</button>
+    </div>
+
+    <div class="yh-tour-banner" id="yh-tour-banner"></div>
+
+    <div class="yh-messages" id="yh-messages"></div>
+
+    <div class="yh-quick-bar">
+      <button type="button" class="yh-chip" data-yh-quick="tour">🎯 Tur Başlat</button>
+      <button type="button" class="yh-chip" data-yh-quick="how">📖 Nasıl Kullanılır?</button>
+      <button type="button" class="yh-chip" data-yh-quick="analyze">📊 Deneyi Yorumla</button>
+      <button type="button" class="yh-chip" data-yh-quick="uv">🗺️ Blender + UV Skin</button>
+      <button type="button" class="yh-chip" data-yh-quick="quiz">❓ Kısa Quiz</button>
+    </div>
+
+    <form class="yh-form" id="yh-form">
+      <input type="text" id="yh-input" class="yh-input" placeholder="Yunus Hoca'ya sor (ör: enzim deneyi nasıl yapılır?)..." autocomplete="off" />
+      <button type="submit" class="action-btn primary">Gönder</button>
+    </form>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Yerel Three.js r147 (file:// ve offline uyumlu klasik scriptler) -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/OrbitControls.js"></script>
+  <script src="./vendor/RoomEnvironment.js"></script>
+  <script src="./vendor/GLTFLoader.js"></script>
+
+  <!-- Uygulama Modülleri -->
+  <script src="./js/data.js?v=19"></script>
+  <script src="./js/uvSkinStudio.js?v=19"></script>
+  <script src="./js/engine.js?v=19"></script>
+  <script src="./js/charts.js?v=19"></script>
+  <script src="./js/scenes/germination.js?v=19"></script>
+  <script src="./js/scenes/xylemGeotropism.js?v=19"></script>
+  <script src="./js/scenes/foodEnzyme.js?v=19"></script>
+  <script src="./js/scenes/microorganism.js?v=19"></script>
+  <script src="./js/assistant.js?v=19"></script>
+  <script src="./js/app.js?v=19"></script>
+</body>
+</html>

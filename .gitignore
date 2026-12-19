@@ -1,0 +1,7 @@
+blender/*.blend1
+*.blend1
+.DS_Store
+Thumbs.db
+*.tmp
+__pycache__/
+.vscode/
