@@ -4,7 +4,7 @@ window.BiyoUVStudio = (function () {
     botanical: {
       key: 'botanical',
       title: 'Botanik & Organik UV Skin Atlası',
-      src: './textures/uv_atlas_botanical.png?v=19',
+      src: './textures/uv_atlas_botanical.png?v=20',
       desc: 'Blender 5.3 ile fasulye tohumları, kereviz sapı/yaprak, toprak ve agar yüzeylerine sarılan NanoBanana UV haritası.',
       quads: [
         { col: 0, row: 0, label: 'Fasulye Tohumu', color: '#f97316' },
@@ -16,7 +16,7 @@ window.BiyoUVStudio = (function () {
     equipment: {
       key: 'equipment',
       title: 'Laboratuvar Ekipmanı UV Skin Atlası',
-      src: './textures/uv_atlas_lab_equipment.png?v=19',
+      src: './textures/uv_atlas_lab_equipment.png?v=20',
       desc: 'Blender 5.3 mikroskop, deney tüpü standı, pirinç parçalar ve narenciye örneklerinin NanoBanana PBR UV haritası.',
       quads: [
         { col: 0, row: 0, label: 'Ceviz Ahşap', color: '#d97706' },
@@ -28,7 +28,7 @@ window.BiyoUVStudio = (function () {
     yunus: {
       key: 'yunus',
       title: 'Yunus Hoca Karakter UV Skin Haritası',
-      src: './textures/uv_skin_yunus_hoca.png?v=19',
+      src: './textures/uv_skin_yunus_hoca.png?v=20',
       desc: 'Blender 5.3 ile heykellenmiş 3D Yunus Hoca karakterinin yüz portresi, beyaz laboratuvar önlüğü, pantolon ve saç UV haritası.',
       quads: [
         { col: 0, row: 0, label: 'Yüz Portre (UV)', color: '#38bdf8' },
@@ -61,13 +61,13 @@ window.BiyoUVStudio = (function () {
   function ensureFileTextures() {
     if (!USE_FILE_BUNDLE) return Promise.resolve(null);
     if (window.BiyoFileTextures) return Promise.resolve(window.BiyoFileTextures);
-    return loadScriptOnce('./js/fileTextures.js?v=19').then(() => window.BiyoFileTextures || null);
+    return loadScriptOnce('./js/fileTextures.js?v=20').then(() => window.BiyoFileTextures || null);
   }
 
   function ensureFileModels() {
     if (!USE_FILE_BUNDLE) return Promise.resolve(null);
     if (window.BiyoFileModels) return Promise.resolve(window.BiyoFileModels);
-    return loadScriptOnce('./js/fileModels.js?v=19').then(() => window.BiyoFileModels || null);
+    return loadScriptOnce('./js/fileModels.js?v=20').then(() => window.BiyoFileModels || null);
   }
 
   function resolveTextureSrc(bundleKey, httpUrl) {

@@ -380,6 +380,71 @@ button, input, select {
   font-weight: 600;
 }
 
+.vp-student-pill {
+  position: absolute;
+  top: 56px;
+  right: 14px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(10px);
+  font-size: 11px;
+  color: #cbd5e1;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.vp-student-pill strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.vp-student-pill .st-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+  flex-shrink: 0;
+}
+
+.student-card {
+  border-color: rgba(56, 189, 248, 0.26);
+  background: linear-gradient(145deg, rgba(14, 24, 40, 0.96), rgba(15, 32, 48, 0.92));
+}
+
+.student-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 12px;
+}
+
+.st-lbl {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.st-val {
+  color: #e2e8f0;
+  font-weight: 700;
+}
+
 /* Oküler Görünümü (Deney 4B Mikroskop) */
 .eyepiece-card {
   position: absolute;
@@ -980,6 +1045,9 @@ input[type="range"] {
   }
   .mobile-only {
     display: inline-flex;
+  }
+  .vp-student-pill {
+    display: none;
   }
   .sidebar {
     border-left: none;

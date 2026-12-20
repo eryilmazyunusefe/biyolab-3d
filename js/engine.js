@@ -134,7 +134,7 @@
     }
 
     // NanoBanana bazalt tezgah dokusunu arka planda yükleyip birleştir (file:// CORS güvenli)
-    const benchUrl = './textures/lab_bench_slate.png?v=19';
+    const benchUrl = './textures/lab_bench_slate.png?v=20';
     const srcPromise = (window.BiyoUVStudio && window.BiyoUVStudio.resolveTextureSrc)
       ? window.BiyoUVStudio.resolveTextureSrc('benchSlate', benchUrl)
       : Promise.resolve(benchUrl);
@@ -445,7 +445,7 @@
       if (badgeEl) {
         const mode = this.webglAvailable ? 'WebGL' : 'Yazılım 3D';
         const proto = (window.BiyoUVStudio && window.BiyoUVStudio.USE_FILE_BUNDLE) ? 'Yerel' : 'HTTP';
-        badgeEl.textContent = `v19 • ${mode} • ${proto}`;
+        badgeEl.textContent = `v20 • ${mode} • ${proto}`;
       }
 
       this._animate = this._animate.bind(this);
@@ -553,7 +553,7 @@
       this.backdropMesh = backdropMesh;
       this.scene.add(backdropMesh);
 
-      const bgUrl = './textures/lab_backdrop.png?v=19';
+      const bgUrl = './textures/lab_backdrop.png?v=20';
       const bgPromise = (window.BiyoUVStudio && window.BiyoUVStudio.resolveTextureSrc)
         ? window.BiyoUVStudio.resolveTextureSrc('backdrop', bgUrl)
         : Promise.resolve(bgUrl);
@@ -654,7 +654,7 @@
 
       if (window.BiyoUVStudio) {
         window.BiyoUVStudio.loadBlenderGLB(
-          './models/blender_yunus_hoca.glb?v=19',
+          './models/blender_yunus_hoca.glb?v=20',
           { fallbackAtlas: 'yunus', castShadow: true, receiveShadow: true },
           (glb) => {
             glb.scale.setScalar(0.95);

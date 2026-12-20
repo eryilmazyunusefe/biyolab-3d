@@ -763,6 +763,16 @@
       </div>
 
       <div class="tip-box">${exp.scienceFairTip}</div>
+
+      <div class="card student-card">
+        <div class="section-title">Öğrenci Bilgileri</div>
+        <div class="student-grid">
+          <div class="student-row"><span class="st-lbl">Okul</span><strong class="st-val">Gölhisar Fen Lisesi</strong></div>
+          <div class="student-row"><span class="st-lbl">Ad Soyad</span><strong class="st-val">Yunus Efe Eryılmaz</strong></div>
+          <div class="student-row"><span class="st-lbl">Sınıf</span><strong class="st-val">9/A</strong></div>
+          <div class="student-row"><span class="st-lbl">Numara</span><strong class="st-val">821</strong></div>
+        </div>
+      </div>
     `;
 
     bindSidebarEvents(rRef);

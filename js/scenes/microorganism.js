@@ -318,7 +318,7 @@ window.BiyoScenes.createMicroorganismScene = function (engine) {
     const blenderHolder = new THREE.Group();
     scopeGroup.add(blenderHolder);
     window.BiyoUVStudio.loadBlenderGLB(
-      './models/blender_microscope.glb?v=19',
+      './models/blender_microscope.glb?v=20',
       { fallbackAtlas: 'equipment', castShadow: true, receiveShadow: true },
       (glb) => {
         procFallback.forEach((c) => { c.visible = false; });
